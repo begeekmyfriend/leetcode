@@ -9,17 +9,20 @@ static inline int max(int a, int b)
 
 static int jump(int* nums, int numsSize)
 {
-    int i, right = 0;
+    int lo, hi = 0;
     int steps = 0;
     int fartest = 0;
-    /* 1. Exhaust all the right boundries in the location range of [i...farthest]
-     * 2. When i reaches the farthest boundary, update the farthest boundry
-     * and the step number.
-     * 3. Apply condition i < size - 1 and iterator i++ to avoid overflow. */
-    for (i = 0; i < numsSize; i++) {
+    /* When we need to get steps, we shall make a search range of [lo, hi].
+     * And in each [lo, hi] range there is only one best solution as greedy
+     * algorithm so we can make steps++. When we finish searching the [lo, hi]
+     * range as indicator lo touches hi, we can move the indicator hi to the
+     * farest position as the next search range. Therefor the count of steps is
+     * equal to the number of search ranges. Last but not least, set condition
+     * lo < size - 1 to avoid overflow. */
+    for (i = 0; i < numsSize - 1; i++) {
         fartest = max(i + nums[i], fartest);
-        if (i == right) {
-            right = fartest;
+        if (lo == hi) {
+            hi = fartest;
             steps++;
         }
     }
