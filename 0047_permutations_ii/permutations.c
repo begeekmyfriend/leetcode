@@ -22,14 +22,17 @@ static void dfs(int *nums, int size, bool *used, int *stack,
     }
 
     /* Reverse order is allowed in permutation so in each level it could
-     * select from nums[0...size-1] except from the selected[used] ones.*/
+     * search from [0] except from the selected[used] ones. Note we should
+     * apply used array mark to erase duplicated elements in various levels
+     * since the start indicator of loop is always from [0].
+     */
     for (i = 0; i < size; i++) {
         /* used marks remaining allowable elements in the next DFS level */
         if (!used[i]) {
-            if (i > 0 /*&& !used[i - 1] */&& nums[i - 1] == nums[i]) {
-                /* !used[i - 1] means the upper DFS level does not contain
-                 * nums[i - 1] such that we need to exclude the duplicate
-                 * permutation in different order. */
+            if (i > 0 && !used[i - 1] && nums[i - 1] == nums[i]) {
+                /* !used[i - 1] means reverse order of duplicated
+                 * adjacent elements is not allowed in permutation.
+                 */
                 continue;
             }
             stack[len] = nums[i];

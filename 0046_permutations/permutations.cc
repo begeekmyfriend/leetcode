@@ -20,11 +20,11 @@ private:
         }
 
         // Reverse order is allowed in permutation so in each level it could
-	// select from nums[0...size-1] except from the selected[used] ones.
+        // search from [0] except from the selected[used] ones. Note we should
+        // apply used array mark to erase duplicated elements in various levels
+        // since the start indicator of loop is always from [0].
         for (int i = 0; i < nums.size(); i++) {
             if (!used[i]) {
-                // Used marks all the allowable remaining elements in the next
-                // DFS levels
                 used[i] = true;
                 stack.push_back(nums[i]);
                 dfs(nums, used, res);

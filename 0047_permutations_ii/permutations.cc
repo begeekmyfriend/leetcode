@@ -19,14 +19,14 @@ private:
             res.push_back(stack);
         } else {
             // Reverse order is allowed in permutation so in each level it could
-            // select from nums[0...size-1] except from the selected[used] ones.
+            // search from [0] except from the selected[used] ones. Note we should
+            // apply used array mark to erase duplicated elements in various levels
+            // since the start indicator of loop is always from [0].
             for (int i = 0; i < nums.size(); i++) {
-                // used marks remaining allowable elements in the next DFS level
                 if (!used[i]) {
                     if (i > 0 && !used[i - 1] && nums[i - 1] == nums[i]) {
-                        // !used[i - 1] means the upper DFS level does not contain
-                        // nums[i - 1] such that we need to exclude the duplicate
-                        // permutation in different order.
+                        // !used[i - 1] means reverse order of duplicated
+                        // adjacent elements is not allowed in permutation.
                         continue;
                     }
                     stack.push_back(nums[i]);

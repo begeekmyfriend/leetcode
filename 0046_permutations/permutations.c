@@ -45,11 +45,12 @@ static void dfs(int *nums, int size, bool *used, int *stack,
     }
 
     /* Reverse order is allowed in permutation so in each level it could
-     * select from nums[0...size-1] except from the selected[used] ones.*/
+     * search from [0] except from the selected[used] ones. Note we should
+     * apply used array mark to erase duplicated elements in various levels
+     * since the start indicator of loop is always from [0].
+     */
     for (i = 0; i < size; i++) {
         if (!used[i]) {
-            /* Used marks all the allowable remaining elements in the next DFS
-             * levels */
             stack[len] = nums[i];
             used[i] = true;
             dfs(nums, size, used, stack, len + 1, results, count, col_size);

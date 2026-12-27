@@ -19,12 +19,14 @@ private:
         } else if (target == 0) {
             res.push_back(stack);
         } else {
+            // Unlike permutation, reverse order iteration is not allowed in
+            // combination. So we can use an extra variable to avoid duplicated
+            // element selection rather than a bool vector.
             int last = INT_MIN;
             for (int i = start; i < candidates.size(); i++) {
                 if (last != candidates[i]) {
-                    /* No duplicate combinations in the same level position */
                     stack.push_back(candidates[i]);
-                    /* i + 1 limits the candidate range in next levels */
+                    // Each candidate can only be picked once so it passes i+1
                     dfs(candidates, i + 1, target - candidates[i], res);
                     stack.pop_back();
                 }

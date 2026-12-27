@@ -22,12 +22,15 @@ static void dfs(int *nums, int size, int start, int target, int *solution,
         col_sizes[*count] = len;
         (*count)++;
     } else {
+        /* Unlike permutation, reverse order iteration is not allowed in
+         * combination. So we can use an extra variable to avoid duplicated
+         * element selection rather than a bool vector.
+         */
         int last = INT_MIN;
         for (i = start; i < size; i++) {
             if (last != nums[i]) {
-                /* No duplicate combinations in the same level position */
                 solution[len] = nums[i];
-                /* i + 1 limits the candidate range in next levels */
+                /* Each candidate can only be picked once so it passes i+1 */
                 dfs(nums, size, i + 1, target - nums[i], solution, len + 1, results, count, col_sizes);
             }
             last = nums[i];

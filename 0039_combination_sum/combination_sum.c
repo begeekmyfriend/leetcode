@@ -15,10 +15,12 @@ static void dfs(int *nums, int size, int start, int target, int *stack,
         column_sizes[*count] = len;
         (*count)++;
     } else {
+        /* We search from indicator start rather than 0 to avoid reverse order
+         * which is duplicated in combination solution */
         for (i = start; i < size; i++) {
             stack[len] = nums[i];
             /* The elements can be duplicate selected for the purpose of the
-             * problem. So we pass the i index to the next level */
+             * problem. So we pass the i rather than i+1 to the next level */
             dfs(nums, size, i, target - nums[i], stack, len + 1, results, count, column_sizes);
         }
     }
