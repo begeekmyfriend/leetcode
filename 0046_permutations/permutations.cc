@@ -19,10 +19,10 @@ private:
             return;
         }
 
-        // Reverse order is allowed in permutation so in each level it could
+        // Reverse order is allowed in permutation so at each level it could
         // search from [0] except from the selected[used] ones. Note we should
-        // apply used array mark to erase duplicated elements in various levels
-        // since the start indicator of loop is always from [0].
+        // apply used array mark to erase duplicated elements at different
+        // levels since the start indicator of loop is always from [0].
         for (int i = 0; i < nums.size(); i++) {
             if (!used[i]) {
                 used[i] = true;

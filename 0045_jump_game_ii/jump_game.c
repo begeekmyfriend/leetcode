@@ -12,15 +12,17 @@ static int jump(int* nums, int numsSize)
     int lo, hi = 0;
     int steps = 0;
     int fartest = 0;
-    /* When we need to get steps, we shall make a search range of [lo, hi].
-     * And in each [lo, hi] range there is only one best solution as greedy
-     * algorithm so we can make steps++. When we finish searching the [lo, hi]
-     * range as indicator lo touches hi, we can move the indicator hi to the
-     * farest position as the next search range. Therefor the count of steps is
-     * equal to the number of search ranges. Last but not least, set condition
-     * lo < size - 1 to avoid overflow. */
-    for (i = 0; i < numsSize - 1; i++) {
-        fartest = max(i + nums[i], fartest);
+    /* The greedy algorithm is a specific dynamic programming. When we need
+     * to find the least step count, we can assume the least step count of
+     * nums[lo...hi] is N and the farest position we can reach is [farest].
+     * Therefore and the least N+1 steps we can reach is the slice window
+     * of [hi...farest], and so is the farest position. Therefore, we will
+     * infer the iteration of the farest position as well as the slice
+     * window [lo...hi] be like: [lo...hi] => [hi...farest]. Finally we can
+     * resolve the lower and upper bound of slice window from 0 to size-1.
+     */
+    for (lo = 0; lo < numsSize - 1; lo++) {
+        fartest = max(lo + nums[lo], fartest);
         if (lo == hi) {
             hi = fartest;
             steps++;

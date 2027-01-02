@@ -22,11 +22,11 @@ static void dfs(int *nums, int size, int start, int target, int *solution,
         col_sizes[*count] = len;
         (*count)++;
     } else {
-        /* Unlike permutation, reverse order iteration is not allowed in
-         * combination. So we can use an extra variable to avoid duplicated
-         * element selection rather than a bool vector.
+        /* Unlike permutations, reverse order iteration is not allowed in
+         * combination sum. So we do not need to use a bool vector. Still
+         * we use an extra variable to record the last same element to
+         * avoid duplicated selection with same elements at same level.
          */
-        int last = INT_MIN;
         for (i = start; i < size; i++) {
             if (last != nums[i]) {
                 solution[len] = nums[i];

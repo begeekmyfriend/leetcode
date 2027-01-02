@@ -19,9 +19,10 @@ private:
         } else if (target == 0) {
             res.push_back(stack);
         } else {
-            // Unlike permutation, reverse order iteration is not allowed in
-            // combination. So we can use an extra variable to avoid duplicated
-            // element selection rather than a bool vector.
+            // Unlike permutations, reverse order iteration is not allowed in
+            // combination sum. So we do not need to use a bool vector. Still
+            // we use an extra variable to record the last same element to
+            // avoid duplicated selection with same elements at same level.
             int last = INT_MIN;
             for (int i = start; i < candidates.size(); i++) {
                 if (last != candidates[i]) {

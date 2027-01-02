@@ -7,16 +7,17 @@ public:
     int jump(vector<int>& nums) {
         int steps = 0;
         int farthest = 0;
-        // When we need to get steps, we shall make a search range of [lo, hi].
-        // And in each [lo, hi] range there is only one best solution as greedy
-        // algorithm so we can make steps++. When we finish searching the [lo, hi]
-        // range as indicator lo touches hi, we can move the indicator hi to the
-        // farest position as the next search range. Therefor the count of steps is
-        // equal to the number of search ranges. Last but not least, set condition
-        // lo < size - 1 to avoid overflow. */
+        // The greedy algorithm is a specific dynamic programming. When we need
+        // to find the least step count, we can assume the least step count of
+        // nums[lo...hi] is N and the farest position we can reach is [farest].
+        // Therefore and the least N+1 steps we can reach is the slice window
+        // of [hi...farest], and so is the farest position. Therefore, we will
+        // infer the iteration of the farest position as well as the slice
+        // window [lo...hi] be like: [lo...hi] => [hi...farest]. And finally we
+        // can resolve lower and upper bounder of the slice window from 0 to size-1.
         for (int lo = 0, hi = 0; lo < nums.size() - 1; lo++) {
-            farest = max(i + nums[i], farest);
-            if (i == hi) {
+            farest = max(lo + nums[lo], farest);
+            if (lo == hi) {
                 hi = farest;
                 steps++;
             }

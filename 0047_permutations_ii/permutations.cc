@@ -18,15 +18,17 @@ private:
         if (stack.size() == nums.size()) {
             res.push_back(stack);
         } else {
-            // Reverse order is allowed in permutation so in each level it could
-            // search from [0] except from the selected[used] ones. Note we should
-            // apply used array mark to erase duplicated elements in various levels
-            // since the start indicator of loop is always from [0].
+            // Reverse order is allowed in permutation so at each level it
+            // could search from [0] except from the selected[used] ones. Note
+            // we should apply used array mark to erase duplicated elements at
+            // differnt levels since the start indicator of loop is always
+            // from [0].
             for (int i = 0; i < nums.size(); i++) {
                 if (!used[i]) {
                     if (i > 0 && !used[i - 1] && nums[i - 1] == nums[i]) {
-                        // !used[i - 1] means reverse order of duplicated
-                        // adjacent elements is not allowed in permutation.
+                        // The !used[i - 1] condition means reverse order of
+                        // duplicated adjacent elements picked at different
+                        // levels is not allowed in all the permutations.
                         continue;
                     }
                     stack.push_back(nums[i]);
