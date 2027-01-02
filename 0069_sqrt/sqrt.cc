@@ -5,28 +5,27 @@ using namespace std;
 class Solution {
 public:
     int mySqrt(int x) {
-        if (x == 0) {
-            return 0;
-        }
+        int lo = 1, hi = x;
+        int mid = (lo + hi) / 2;
 
-        unsigned int lo = 1, hi = x;
-        unsigned int mid = (lo + hi) / 2;
-        // Firstly test mid > x / mid to decide whether hi = mid;
-        // else then test mid + 1 > x / (mid + 1) to decide whether the mid is located;
-        // Otherwise assign low = mid.
-        for (; ;) {
-            if (mid > x / mid) {
+        while (lo + 1 < hi) {
+            /* First we shall avoid deviding zero and multiply overflow. That's why
+             * we set lo+1 < hi as loop condition. Then we need to shrink the
+             * search space by setting excluding condition of both sqrt(mid+1) < x
+             * and sqrt(mid) > x. Then the remain solution is mid+1 or mid;
+             */
+            if (mid + 1 < x / (mid + 1)) {
+                lo = mid + 1;
+            } else if (mid > x / mid) {
                 hi = mid;
+            } else if (mid + 1 == x / (mid + 1)) {
+                return mid + 1;
             } else {
-                if (mid + 1 > x / (mid + 1)) {
-                    break;
-                } else {
-                    lo = mid;
-                }
+                return mid;
             }
-            mid = (lo + hi) / 2;
+            mid = lo + (hi - lo) / 2;
         }
 
-        return mid;
+        return mid == 0 ? hi : lo;
     }
 };
